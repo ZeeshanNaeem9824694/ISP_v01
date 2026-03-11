@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-4">
+  <div class="card">
+    <div class="card-body">
+      <h4>Login</h4>
+      <form method="post">
+        <input class="form-control my-2" name="email" placeholder="Email" required>
+        <input class="form-control my-2" name="password" type="password" placeholder="Password" required>
+        <button class="btn btn-primary w-100">Sign in</button>
+      </form>
+      <small class="text-muted">Default: admin@isp.local / admin123</small>
+    </div>
+  </div>
+</div></div>
+{% endblock %}

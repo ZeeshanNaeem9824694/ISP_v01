@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Payroll</h3>
+<form method="post" class="card card-body mb-3">
+  <div class="row">
+    <div class="col-3"><input class="form-control" name="month" placeholder="YYYY-MM" required></div>
+    <div class="col-3"><button class="btn btn-primary">Run Payroll</button></div>
+  </div>
+</form>
+<table class="table table-bordered bg-white"><tr><th>Month</th><th>Staff</th><th>Base</th><th>Commission</th><th>Net</th></tr>
+{% for r in runs %}<tr><td>{{ r.month }}</td><td>{{ r.staff_name }}</td><td>{{ r.base_salary }}</td><td>{{ r.commission }}</td><td>{{ r.net_pay }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

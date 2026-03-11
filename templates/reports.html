@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Reports & BI</h3>
+<div class="row g-2 mb-3">
+  <div class="col-md-2"><div class="card card-body">Income {{ income }}</div></div>
+  <div class="col-md-2"><div class="card card-body">Bandwidth {{ bandwidth_cost }}</div></div>
+  <div class="col-md-2"><div class="card card-body">Expenses {{ expenses_total }}</div></div>
+  <div class="col-md-2"><div class="card card-body">Payroll {{ payroll_total }}</div></div>
+  <div class="col-md-2"><div class="card card-body bg-success text-white">Net {{ net }}</div></div>
+</div>
+<h5>Defaulters / Expired</h5>
+<table class="table table-sm table-bordered bg-white mb-4"><tr><th>Customer</th><th>Expiry</th><th>Status</th></tr>
+{% for c in defaulters %}<tr><td>{{ c.name }}</td><td>{{ c.expiry_date }}</td><td>{{ c.status }}</td></tr>{% endfor %}
+</table>
+<h5>Activity Audit</h5>
+<table class="table table-sm table-bordered bg-white"><tr><th>Time</th><th>Actor</th><th>Action</th></tr>
+{% for l in logs %}<tr><td>{{ l.created_at }}</td><td>{{ l.actor }}</td><td>{{ l.action }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

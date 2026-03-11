@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Dashboard</h3>
+<div class="row g-3 mt-1">
+  <div class="col-md-3"><div class="card card-body">Customers: {{ metrics.customers }}</div></div>
+  <div class="col-md-3"><div class="card card-body">Open Complaints: {{ metrics.open_complaints }}</div></div>
+  <div class="col-md-3"><div class="card card-body">Collections: {{ metrics.monthly_collections }}</div></div>
+  <div class="col-md-3"><div class="card card-body">Expenses: {{ metrics.expenses }}</div></div>
+</div>
+{% endblock %}

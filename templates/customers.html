@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Customers</h3>
+<div class="row">
+  <div class="col-md-4">
+    <form method="post" class="card card-body">
+      <input class="form-control my-1" name="name" placeholder="Name" required>
+      <input class="form-control my-1" name="phone" placeholder="Phone" required>
+      <input class="form-control my-1" name="address" placeholder="Address">
+      <input class="form-control my-1" name="pppoe_id" placeholder="PPPoE" required>
+      <input class="form-control my-1" name="static_ip" placeholder="Static IP">
+      <input class="form-control my-1" name="mac_address" placeholder="MAC">
+      <input class="form-control my-1" name="sales_rate" placeholder="Sales Rate" required>
+      <input class="form-control my-1" name="purchase_rate" placeholder="Purchase Rate" required>
+      <button class="btn btn-success mt-2">Add Customer</button>
+    </form>
+  </div>
+  <div class="col-md-8">
+    <table class="table table-sm table-bordered bg-white">
+      <tr><th>ID</th><th>Name</th><th>PPPoE</th><th>Expiry</th><th>Action</th></tr>
+      {% for c in customers %}
+      <tr>
+        <td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.pppoe_id }}</td><td>{{ c.expiry_date }}</td>
+        <td><a href="{{ url_for('customer_ledger', customer_id=c.id) }}" class="btn btn-primary btn-sm">Ledger</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

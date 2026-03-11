@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Ledger - {{ customer.name }}</h3>
+<div class="row">
+  <div class="col-md-4">
+    <form method="post" action="{{ url_for('collect_payment') }}" class="card card-body mb-3">
+      <input type="hidden" name="customer_id" value="{{ customer.id }}">
+      <h6>Collect Payment</h6>
+      <input class="form-control my-1" name="amount" placeholder="Amount" required>
+      <input class="form-control my-1" name="note" placeholder="Note">
+      <button class="btn btn-success">Collect</button>
+    </form>
+    <form method="post" action="{{ url_for('activate') }}" class="card card-body mb-3">
+      <input type="hidden" name="customer_id" value="{{ customer.id }}">
+      <h6>Manual Activation</h6>
+      <input class="form-control my-1" name="amount" placeholder="Payment Amount" required>
+      <button class="btn btn-warning">Activate +30 days</button>
+    </form>
+    <form method="post" action="{{ url_for('extra_charge') }}" class="card card-body">
+      <input type="hidden" name="customer_id" value="{{ customer.id }}">
+      <h6>Extra Charge</h6>
+      <input class="form-control my-1" name="category" placeholder="Category" required>
+      <input class="form-control my-1" name="amount" placeholder="Amount" required>
+      <input class="form-control my-1" name="note" placeholder="Note">
+      <button class="btn btn-danger">Post Debit</button>
+    </form>
+  </div>
+  <div class="col-md-8">
+    <div class="card card-body mb-2">Debit: {{ totals.debit }} | Credit: {{ totals.credit }} | Balance: {{ totals.balance }}</div>
+    <table class="table table-sm table-bordered bg-white">
+      <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th></tr>
+      {% for e in entries %}
+      <tr><td>{{ e.created_at }}</td><td>{{ e.entry_type }}</td><td>{{ e.category }}</td><td>{{ e.amount }}</td><td>{{ e.note }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}
