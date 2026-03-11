@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Inventory</h3>
+<div class="row">
+  <div class="col-md-6">
+    <form method="post" class="card card-body mb-3">
+      <h6>Add Item</h6>
+      <input class="form-control my-1" name="name" placeholder="Item Name" required>
+      <input class="form-control my-1" name="stock" placeholder="Stock" required>
+      <input class="form-control my-1" name="unit_price" placeholder="Unit Price" required>
+      <button class="btn btn-success">Save Item</button>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <form method="post" action="{{ url_for('issue_inventory') }}" class="card card-body mb-3">
+      <h6>Issue Item to Customer</h6>
+      <select class="form-select my-1" name="item_id">{% for i in items %}<option value="{{ i.id }}">{{ i.name }} ({{ i.stock }})</option>{% endfor %}</select>
+      <select class="form-select my-1" name="customer_id">{% for c in customers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+      <input class="form-control my-1" name="qty" placeholder="Qty" required>
+      <button class="btn btn-warning">Issue</button>
+    </form>
+  </div>
+</div>
+<table class="table table-bordered bg-white"><tr><th>ID</th><th>Name</th><th>Stock</th><th>Unit Price</th></tr>
+{% for i in items %}<tr><td>{{ i.id }}</td><td>{{ i.name }}</td><td>{{ i.stock }}</td><td>{{ i.unit_price }}</td></tr>{% endfor %}
+</table>
+{% endblock %}
